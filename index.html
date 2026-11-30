@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24317b">
+  <meta name="description" content="Prototype universitaire de rotation 3D et de parallaxe, non valable pour le transport.">
+  <title>Tram 3D • Démo universitaire</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><div class="eyebrow">LABORATOIRE WEB · PWA</div><h1>Tram 3D</h1><p lang="ar" dir="rtl">محاكاة أكاديمية لبطاقة النقل</p></div></header>
+  <main>
+    <div class="notice" role="note"><strong>Simulation académique</strong><span>NON VALABLE POUR LE TRANSPORT · غير صالحة للنقل</span></div>
+    <section class="viewer" aria-label="Carte de démonstration interactive">
+      <div id="stage" class="stage" tabindex="0" aria-label="Glisser pour tourner la carte. Flèches gauche et droite pour tourner au clavier.">
+        <div class="orientation" id="orientation">
+          <div class="rotor" id="rotor">
+            <article class="face front" id="front" aria-label="Recto de démonstration">
+              <div class="arcs" aria-hidden="true"></div>
+              <div class="shine" aria-hidden="true"></div>
+              <div class="card-brand"><span class="reference-label">RÉFÉRENCE VISUELLE</span><img class="brand" src="assets/setram-reference.png" alt="Logo SETRAM, référence visuelle"></div>
+              <svg class="contactless" viewBox="0 0 60 54" aria-hidden="true"><path d="M7 15Q30 -4 53 15M14 25Q30 12 46 25M22 35Q30 28 38 35" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+              <div class="front-copy"><div class="arabic-title" lang="ar" dir="rtl">تواصل · محاكاة</div><strong>Tramway 3D</strong><small>Prototype universitaire</small></div>
+              <svg class="tram" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 53 18 22 80 12Q102 10 113 34V53Z"/><path d="M24 27 77 20Q92 18 99 33L18 42Z M80 20 80 49M13 60H110"/><circle cx="33" cy="55" r="6"/><circle cx="90" cy="55" r="6"/></g></svg>
+              <div class="watermark" aria-hidden="true">DÉMO</div>
+              <div class="card-warning">DÉMO ACADÉMIQUE · NON VALABLE POUR LE TRANSPORT</div>
+            </article>
+            <article class="face back" id="back" aria-label="Verso de démonstration" aria-hidden="true">
+              <div class="back-head"><span lang="ar" dir="rtl">بطاقة تجريبية غير صالحة للنقل</span><span>Carte de simulation · Aucun droit au transport</span></div>
+              <div class="info-panel">
+                <div class="avatar"><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="32" r="17" fill="currentColor"/><path d="M8 86c0-22 12-32 32-32s32 10 32 32" fill="currentColor"/></svg><span>PROFIL FICTIF</span></div>
+                <div class="details"><img class="brand back-brand" src="assets/setram-reference.png" alt="Logo SETRAM, référence visuelle"><strong id="demo-name"></strong><div class="expiry"><span lang="ar" dir="rtl">تاريخ الانتهاء</span><span class="date" id="expiry"></span><small>DATE SIMULÉE</small></div><div class="clock-label">HORLOGE · ALGER</div><time id="clock">—</time></div>
+                <div class="qr"><img src="assets/qr-demo.png" alt="QR de test : simulation académique, non valable pour le transport"><span>QR DE TEST</span></div>
+              </div>
+              <div class="watermark" aria-hidden="true">DÉMO</div>
+              <div class="card-warning">DÉMO ACADÉMIQUE · NON VALABLE POUR LE TRANSPORT</div>
+              <div class="shine" aria-hidden="true"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="readout"><span id="side-label">Recto</span><span class="angle" id="angle">0°</span></div>
+      <p class="hint" id="hint">Glisse horizontalement sur la carte pour la faire tourner.</p>
+      <div class="controls"><button id="flip" type="button">↻ Retourner</button><button id="view" type="button" aria-pressed="false">▯ Vue verticale</button><button id="reset" type="button">Réinitialiser</button></div>
+      <label class="slider-label" for="slider">Angle de rotation <span>0 – 360°</span></label>
+      <input id="slider" type="range" min="0" max="360" value="0" step="1">
+    </section>
+    <section class="install"><div><h2>Application hors ligne</h2><p id="status" role="status">Vérification du cache…</p></div><button type="button" id="install" hidden>Installer</button><p id="install-help" class="help">Sur Android : dans Chrome, ouvre le menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».</p></section>
+    <footer>Prototype indépendant à vocation pédagogique. Logo SETRAM utilisé comme référence visuelle issue des captures fournies. Aucun lien avec un service officiel.</footer>
+  </main>
+</body>
+</html>
